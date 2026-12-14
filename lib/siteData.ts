@@ -323,12 +323,11 @@ export const fees = {
   note: "Fees include conference kit, access to all sessions, lunch, tea and conference dinner. 18% GST applicable for Indian participants.",
   columns: ["Category", "Early Bird (till 25 Feb 2027)", "Regular (after 25 Feb 2027)"],
   rows: [
-    ["Students / Research Scholars (India)", "₹ 4,000", "₹ 5,000"],
-    ["Academicians / Faculty (India)", "₹ 7,000", "₹ 8,500"],
-    ["Industry Professionals (India)", "₹ 10,000", "₹ 12,000"],
-    ["Foreign Students", "US$ 150", "US$ 200"],
-    ["Foreign Delegates", "US$ 300", "US$ 350"],
-    ["Accompanying Person / Attendee", "₹ 3,000", "₹ 3,500"],
+    ["Students / Research Scholars (India)", "₹ 2,500", "₹ 2,500"],
+    ["Academicians / Faculty (India)", "₹ 4,000", "₹ 4,000"],
+    ["Industry Professionals (India)", "₹ 5,000", "₹ 5,000"],
+    ["Foreign Students", "US$ 25", "US$ 25"],
+    ["Foreign Delegates", "US$ 25", "US$ 25"],
   ],
   steps: [
     "Submit your abstract and receive acceptance",
