@@ -49,8 +49,8 @@ export const heroSlides = [
 ];
 
 export const announcements = [
-  "Call for Abstracts opens 1 December 2026",
-  "Early-bird registration closes 10 February 2027",
+  "Call for Abstracts opens 1 January 2027",
+  "Early-bird registration closes 25 February 2027",
   "Selected papers to be published in Scopus-indexed proceedings (to be confirmed)",
   "Best Paper & Best Poster awards in every track",
   "Industry Expo on Waste-to-Energy & Recycling Technologies",
@@ -282,12 +282,12 @@ export const whoShouldAttend = [
 ];
 
 export const importantDates = [
-  { date: "01 Dec 2026", event: "Call for Abstracts Opens" },
-  { date: "31 Dec 2026", event: "Last Date for Abstract Submission" },
-  { date: "15 Jan 2027", event: "Notification of Acceptance" },
-  { date: "31 Jan 2027", event: "Full Paper Submission" },
-  { date: "10 Feb 2027", event: "Early-Bird Registration Closes" },
-  { date: "28 Feb 2027", event: "Final Registration Deadline" },
+  { date: "01 Jan 2027", event: "Call for Abstracts Opens" },
+  { date: "31 Jan 2027", event: "Last Date for Abstract Submission" },
+  { date: "15 Feb 2027", event: "Notification of Acceptance" },
+  { date: "25 Feb 2027", event: "Early-Bird Registration Closes" },
+  { date: "28 Feb 2027", event: "Full Paper Submission" },
+  { date: "05 Mar 2027", event: "Final Registration Deadline" },
   { date: "08–10 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
 ];
 
@@ -327,7 +327,7 @@ export const committee = {
 
 export const fees = {
   note: "Fees include conference kit, access to all sessions, lunch, tea and conference dinner. 18% GST applicable for Indian participants.",
-  columns: ["Category", "Early Bird (till 10 Feb 2027)", "Regular (after 10 Feb 2027)"],
+  columns: ["Category", "Early Bird (till 25 Feb 2027)", "Regular (after 25 Feb 2027)"],
   rows: [
     ["Students / Research Scholars (India)", "₹ 4,000", "₹ 5,000"],
     ["Academicians / Faculty (India)", "₹ 7,000", "₹ 8,500"],
