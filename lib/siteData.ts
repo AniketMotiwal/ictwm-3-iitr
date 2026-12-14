@@ -291,10 +291,9 @@ export const importantDates = [
   { date: "08–10 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
 ];
 
-/** Speakers not confirmed yet — each card shows "Updating Soon". Replace with real names/roles/orgs when announced. */
-export const speakers: { name: string; role?: string; org?: string }[] = Array.from({ length: 8 }, () => ({
-  name: "Updating Soon",
-}));
+/** Speakers not confirmed yet — while this list is empty the section shows "Updating Soon".
+ *  Add entries like { name: "Prof. A B", role: "Professor, ...", org: "University, Country" } when announced. */
+export const speakers: { name: string; role?: string; org?: string }[] = [];
 
 export const committee = {
   patrons: [

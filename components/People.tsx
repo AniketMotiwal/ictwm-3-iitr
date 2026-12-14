@@ -1,4 +1,4 @@
-import { CalendarCheck2, UserRound } from "lucide-react";
+import { CalendarCheck2, UserRound, Mic2 } from "lucide-react";
 import { importantDates, speakers, committee } from "@/lib/siteData";
 import { Reveal, SectionHeading } from "./ui";
 
@@ -78,18 +78,32 @@ export function Speakers() {
           title="Keynote & Invited Speakers"
           subtitle="Speakers will be announced soon. Stay tuned!"
         />
-        <div className="grid grid-cols-1 gap-6 min-[440px]:grid-cols-2 lg:grid-cols-4">
-          {speakers.map((s, i) => (
-            <Reveal key={i} delay={(i % 4) * 80}>
-              <div className="group h-full rounded-2xl border border-navy-100 bg-white p-6 text-center transition duration-300 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-xl hover:shadow-navy-900/10">
-                <Avatar name={s.name} />
-                <h3 className="mt-5 font-display text-base font-semibold text-navy-700">{s.name}</h3>
-                {s.role && <p className="mt-1 text-sm text-eco-700">{s.role}</p>}
-                {s.org && <p className="text-xs text-slate-500">{s.org}</p>}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        {speakers.length === 0 ? (
+          <Reveal>
+            <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-dashed border-eco-500/50 bg-eco-50/60 px-6 py-14 text-center">
+              <span className="flex h-20 w-20 animate-float items-center justify-center rounded-full bg-gradient-to-br from-eco-500 to-navy-700 text-white shadow-lg shadow-eco-700/30">
+                <Mic2 className="h-9 w-9" />
+              </span>
+              <h3 className="mt-6 font-display text-3xl font-bold text-navy-700 sm:text-4xl">Updating Soon</h3>
+              <p className="mt-3 max-w-md text-slate-600">
+                Keynote and invited speakers for ICTWM 3.0 will be announced here shortly.
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 min-[440px]:grid-cols-2 lg:grid-cols-4">
+            {speakers.map((s, i) => (
+              <Reveal key={i} delay={(i % 4) * 80}>
+                <div className="group h-full rounded-2xl border border-navy-100 bg-white p-6 text-center transition duration-300 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-xl hover:shadow-navy-900/10">
+                  <Avatar name={s.name} />
+                  <h3 className="mt-5 font-display text-base font-semibold text-navy-700">{s.name}</h3>
+                  {s.role && <p className="mt-1 text-sm text-eco-700">{s.role}</p>}
+                  {s.org && <p className="text-xs text-slate-500">{s.org}</p>}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
