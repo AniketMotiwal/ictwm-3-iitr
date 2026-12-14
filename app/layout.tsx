@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { conference } from "@/lib/siteData";
+import WaterEffects from "@/components/WaterEffects";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const poppins = Poppins({
@@ -37,7 +38,10 @@ export const viewport: Viewport = { themeColor: "#003d7a" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <WaterEffects />
+        {children}
+      </body>
     </html>
   );
 }

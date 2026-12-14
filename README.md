@@ -1,4 +1,4 @@
-# ICTWM 3.0 — Conference Website (IIT Roorkee, 11–13 March 2027)
+# ICTWM 3.0 — Conference Website (IIT Roorkee, 8–10 March 2027)
 
 Front-end only Next.js website for the *International Conference on Transforming Waste Management:
 Circular Economy & Energy Sustainability – 3.0*.

@@ -14,9 +14,9 @@ export const conference = {
   fullTitle:
     "International Conference on Transforming Waste Management: Circular Economy & Energy Sustainability – 3.0",
   tagline: "From Waste to Worth — Engineering a Circular, Net-Zero Future",
-  dates: "11 – 13 March 2027",
+  dates: "8 – 10 March 2027",
   // Countdown target (IST). Format: YYYY-MM-DDTHH:mm:ss+05:30
-  startDateISO: "2027-03-11T09:00:00+05:30",
+  startDateISO: "2027-03-08T09:00:00+05:30",
   venue: "Indian Institute of Technology Roorkee",
   venueShort: "IIT Roorkee, Uttarakhand, India",
   mode: "Hybrid (In-person + Online)",
@@ -89,51 +89,176 @@ export const aboutIITR = {
   ],
 };
 
-export const themes = [
+export const themesIntro =
+  "The conference will be organised around the following themes. Contributions are invited under, but not limited to, these areas.";
+
+export type Theme = {
+  icon: string;
+  title: string;
+  description: string;
+  subThemes?: { title: string; text: string }[];
+};
+
+export const themes: Theme[] = [
   {
-    icon: "Trash2",
-    title: "Municipal Solid Waste Management",
-    points: ["Segregation & collection systems", "Sanitary landfills & legacy waste", "Decentralised composting"],
+    icon: "Scale",
+    title: "Social Equity in Sustainable Practices",
+    description:
+      "Promoting inclusive waste management strategies to reduce environmental disparities and empower marginalised communities.",
   },
   {
     icon: "Recycle",
-    title: "Circular Economy & Resource Recovery",
-    points: ["Design for recycling", "Extended Producer Responsibility", "Industrial symbiosis"],
+    title: "Circular Economy and Social Resilience",
+    description:
+      "Exploring how circular economy principles can foster local economic opportunities and strengthen community resilience.",
   },
   {
-    icon: "Flame",
-    title: "Waste-to-Energy & Bioenergy",
-    points: ["Anaerobic digestion & biogas", "Pyrolysis & gasification", "Refuse-derived fuel"],
+    icon: "Smartphone",
+    title: "Community Engagement in Technological Innovations",
+    description:
+      "Showcasing how technology can engage communities in sustainable waste management practices and empower citizen participation.",
   },
   {
-    icon: "Package",
-    title: "Plastic Waste & Sustainable Materials",
-    points: ["Chemical & mechanical recycling", "Biodegradable alternatives", "Marine litter"],
-  },
-  {
-    icon: "Cpu",
-    title: "E-Waste & Hazardous Waste",
-    points: ["Critical metal recovery", "Battery recycling", "Biomedical waste"],
-  },
-  {
-    icon: "Droplets",
-    title: "Wastewater Treatment & Reuse",
-    points: ["Sludge management", "Nutrient recovery", "Zero Liquid Discharge"],
-  },
-  {
-    icon: "Sun",
-    title: "Renewable Energy & Net-Zero Transition",
-    points: ["Green hydrogen from waste", "Carbon capture & utilisation", "Life-cycle assessment"],
-  },
-  {
-    icon: "Wheat",
-    title: "Agricultural, Biomass & C&D Waste",
-    points: ["Crop-residue management", "Construction & demolition waste", "Bio-based products"],
+    icon: "MessagesSquare",
+    title: "Knowledge Exchange for Social Impact",
+    description:
+      "Facilitating interdisciplinary dialogue on the social implications of waste management innovations and policies.",
   },
   {
     icon: "Landmark",
-    title: "Policy, Governance & Digital Solutions",
-    points: ["AI/IoT for smart waste systems", "Waste-picker inclusion", "Green finance & carbon markets"],
+    title: "Policy Development for Social Responsibility",
+    description:
+      "Developing policies that prioritise community health, equity and well-being in waste management strategies.",
+  },
+  {
+    icon: "Handshake",
+    title: "Enhancing Collaborative Partnerships",
+    description:
+      "Promoting partnerships that empower communities to participate in, and benefit from, sustainable waste management initiatives.",
+  },
+  {
+    icon: "BrainCircuit",
+    title: "Industry 4.0 & Beyond – Industrial AI and Intelligent Decision-Making for Circular Manufacturing",
+    description:
+      "The next big transformation in manufacturing may lie not in visible machinery but in the intelligence behind every decision. This theme examines how artificial intelligence and data-driven tools can reduce waste at its source and make industrial operations more circular.",
+    subThemes: [
+      {
+        title: "AI-driven production planning",
+        text: "Planning and scheduling production to minimise scrap, rework, overproduction and energy use.",
+      },
+      {
+        title: "Intelligent resource and energy use",
+        text: "Optimising the use of raw materials, water and energy, and recovering by-products and waste heat across industrial processes.",
+      },
+      {
+        title: "Anticipating disruptions",
+        text: "Predictive maintenance, supply-chain risk forecasting and early warning systems that prevent losses and material wastage.",
+      },
+      {
+        title: "Smart waste systems",
+        text: "AI and computer vision for waste sorting and segregation, digital tracking of material flows, and optimisation of collection and waste-to-energy plants.",
+      },
+      {
+        title: "From adopter to developer",
+        text: "Building indigenous, India-developed industrial AI solutions with global relevance, and the skills, data infrastructure and policy support they require.",
+      },
+      {
+        title: "Industry–academia partnerships",
+        text: "Deeper collaboration between technology developers, start-ups and industry, focused on solving real-world operational problems.",
+      },
+      {
+        title: "Responsible and inclusive AI",
+        text: "The social side of industrial AI – workforce reskilling, impact on informal waste workers, data governance and equitable access for MSMEs.",
+      },
+      {
+        title: "Precision manufacturing",
+        text: "Advanced and precision manufacturing processes, sustainable machining and additive manufacturing, and resource-efficient production systems that cut material waste.",
+      },
+    ],
+  },
+  {
+    icon: "RefreshCw",
+    title: "Advancing Circular Economy Models",
+    description:
+      "Community-based and enterprise-level circular models – repair, reuse, sharing and resource recovery – that create local livelihoods and keep value within communities.",
+  },
+  {
+    icon: "Coins",
+    title: "Socio-economic Aspects of Energy",
+    description:
+      "Energy access, affordability and energy poverty; how clean and waste-derived energy affects household incomes, health and the quality of life of different social groups.",
+  },
+  {
+    icon: "Wind",
+    title: "Sustainable Energy & Just Green Transitions",
+    description:
+      "Ensuring that the shift to clean energy and green industries is fair – protecting workers, informal sector livelihoods and communities dependent on traditional sectors.",
+  },
+  {
+    icon: "Users",
+    title: "Women in STEM, Inclusion & Diversity for Sustainability and Economy",
+    description:
+      "The role of women as scientists, engineers, entrepreneurs and community leaders in waste management and clean energy; removing barriers to their participation; and the economic value of diverse and inclusive teams.",
+  },
+  {
+    icon: "CloudLightning",
+    title: "Climate Resilience & Disaster Risk Reduction",
+    description:
+      "Waste and debris management in disasters, resilient urban and rural infrastructure, and community preparedness for climate-related risks.",
+  },
+  {
+    icon: "Lightbulb",
+    title: "Innovations for Social and Environmental Responsibility",
+    description:
+      "Corporate social responsibility, social enterprises and grassroots innovations that deliver both environmental and social benefits.",
+  },
+  {
+    icon: "Tractor",
+    title: "Emerging Technologies for Rural and Regional Development",
+    description:
+      "Low-cost, decentralised solutions such as biogas, compost and small-scale waste-to-energy for villages, small towns and regional economies.",
+  },
+  {
+    icon: "GraduationCap",
+    title: "Education, Skilling & Future Workforce Development",
+    description:
+      "Green skills, vocational training and curriculum development to prepare students, workers and waste pickers for jobs in the circular and clean-energy economy.",
+  },
+  {
+    icon: "PiggyBank",
+    title: "Policy, Finance & Sustainable Innovation Ecosystems",
+    description:
+      "Funding models, green finance, incentives and incubation support that help sustainable innovations reach and benefit society at scale.",
+  },
+  {
+    icon: "Microscope",
+    title: "Waste Characterisation, Segregation, Management Technologies & Policy",
+    description:
+      "Characterisation of municipal, industrial, agricultural, biomedical and electronic waste streams; source segregation, collection and processing technologies; and the regulatory and policy frameworks that govern them.",
+  },
+  {
+    icon: "FlaskConical",
+    title: "Biochemical & Thermochemical Conversion and Green Hydrogen",
+    description:
+      "Anaerobic digestion, fermentation, composting, gasification, pyrolysis and related routes for converting waste and biomass into energy, fuels and chemicals, including the generation of green hydrogen.",
+  },
+  {
+    icon: "Zap",
+    title: "Clean Energy Technologies, Energy Auditing & Waste Heat Recovery",
+    description:
+      "Renewable and clean energy technologies, energy audits and efficiency improvement, and the recovery and reuse of waste heat in industrial and municipal systems.",
+  },
+  {
+    icon: "Factory",
+    title: "Carbon Capture & Environmental Protection",
+    description:
+      "Carbon capture, utilisation and storage, emission control, pollution mitigation and remediation, and life-cycle approaches to protecting air, water and soil.",
+  },
+  {
+    icon: "Rocket",
+    title: "Technology Deployment",
+    description:
+      "Moving waste management and clean energy technologies from laboratory to field through pilots, demonstration and scale-up. Covers commercialisation, industry and municipal partnerships, financing, and long-term operation and maintenance.",
   },
 ];
 
@@ -163,7 +288,7 @@ export const importantDates = [
   { date: "31 Jan 2027", event: "Full Paper Submission" },
   { date: "10 Feb 2027", event: "Early-Bird Registration Closes" },
   { date: "28 Feb 2027", event: "Final Registration Deadline" },
-  { date: "11–13 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
+  { date: "08–10 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
 ];
 
 export const speakers = [

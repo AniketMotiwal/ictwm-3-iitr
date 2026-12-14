@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, MapPin, Globe2, ArrowRight } from "lucide-react";
 import { conference, heroSlides } from "@/lib/siteData";
 import Countdown from "./Countdown";
+import { WaveDivider } from "./WaterEffects";
 
 const INTERVAL = 6000;
 
@@ -53,7 +54,7 @@ export default function HeroSlider() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-900/80 to-navy-900/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent" />
 
-      <div className="mx-auto w-full max-w-7xl px-4 pt-14 pb-24 sm:px-6 lg:py-24">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-14 pb-36 sm:px-6 lg:pt-24 lg:pb-36">
         <div className="max-w-3xl text-white">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-gold-400 uppercase backdrop-blur sm:text-sm">
             <span className="h-2 w-2 animate-pulse rounded-full bg-eco-500" />
@@ -100,8 +101,10 @@ export default function HeroSlider() {
         </div>
       </div>
 
+      <WaveDivider color="#ffb81c" />
+
       {/* Caption + controls */}
-      <div className="absolute inset-x-0 bottom-5 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="absolute inset-x-0 bottom-20 sm:bottom-24 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <p className="hidden text-xs text-white/70 sm:block">
           <span className="mr-2 inline-block h-px w-6 bg-gold-500 align-middle" />
           {heroSlides[index].caption}

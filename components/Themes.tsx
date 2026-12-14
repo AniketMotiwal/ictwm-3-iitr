@@ -1,53 +1,112 @@
 import {
-  Trash2, Recycle, Flame, Package, Cpu, Droplets, Sun, Wheat, Landmark, Target, Users, type LucideIcon,
+  Scale, Recycle, Smartphone, MessagesSquare, Landmark, Handshake, BrainCircuit, RefreshCw, Coins, Wind, Users,
+  CloudLightning, Lightbulb, Tractor, GraduationCap, PiggyBank, Microscope, FlaskConical, Zap, Factory, Rocket,
+  Target, type LucideIcon,
 } from "lucide-react";
-import { themes, objectives, whoShouldAttend } from "@/lib/siteData";
+import { themes, themesIntro, objectives, whoShouldAttend, type Theme } from "@/lib/siteData";
 import { Reveal, SectionHeading } from "./ui";
+import { WaveDivider } from "./WaterEffects";
 
-const icons: Record<string, LucideIcon> = { Trash2, Recycle, Flame, Package, Cpu, Droplets, Sun, Wheat, Landmark };
+const icons: Record<string, LucideIcon> = {
+  Scale, Recycle, Smartphone, MessagesSquare, Landmark, Handshake, BrainCircuit, RefreshCw, Coins, Wind, Users,
+  CloudLightning, Lightbulb, Tractor, GraduationCap, PiggyBank, Microscope, FlaskConical, Zap, Factory, Rocket,
+};
+
+const label = (i: number) => `THEME ${String(i + 1).padStart(2, "0")}`;
 
 export function Themes() {
   return (
-    <section id="themes" className="relative overflow-hidden bg-navy-900 py-20 sm:py-24">
-      <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-eco-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-gold-500/10 blur-3xl" />
+    <section id="themes" className="relative overflow-hidden bg-navy-900 pt-20 pb-32 sm:pt-24 sm:pb-36">
+      <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 animate-float rounded-full bg-eco-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 animate-float rounded-full bg-gold-500/10 blur-3xl [animation-delay:-3s]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Conference Tracks"
-          title="Themes & Sub-themes"
-          subtitle="Original contributions are invited (but not limited to) the following thematic tracks."
-          light
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {themes.map((t, i) => {
-            const Icon = icons[t.icon] ?? Recycle;
-            return (
-              <Reveal key={t.title} delay={(i % 3) * 100}>
-                <article className="group h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-gold-500/50 hover:bg-white/10">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-eco-500 to-eco-700 text-white shadow-lg shadow-eco-700/40 transition group-hover:scale-110">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <span className="text-xs font-bold text-gold-500">TRACK {String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="font-display text-lg leading-snug font-semibold text-white">{t.title}</h3>
-                    </div>
-                  </div>
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm text-navy-100">
-                    {t.points.map((p) => (
-                      <li key={p} className="flex gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+        <SectionHeading eyebrow="Conference Themes" title="Themes & Sub-themes" subtitle={themesIntro} light />
+        <div className="flex flex-wrap justify-center gap-5">
+          {themes.map((t, i) =>
+            t.subThemes ? (
+              <Reveal key={t.title} className="w-full">
+                <FeaturedTheme theme={t} index={i} />
               </Reveal>
-            );
-          })}
+            ) : (
+              <Reveal
+                key={t.title}
+                delay={(i % 3) * 110}
+                className="flex w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.34px)]"
+              >
+                <ThemeCard theme={t} index={i} />
+              </Reveal>
+            )
+          )}
         </div>
       </div>
+      <WaveDivider color="#ffffff" />
     </section>
+  );
+}
+
+function ThemeIcon({ name, large = false }: { name: string; large?: boolean }) {
+  const Icon = icons[name] ?? Recycle;
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-eco-500 to-eco-700 text-white shadow-lg shadow-eco-700/40 transition duration-500 group-hover:scale-110 group-hover:animate-bob ${
+        large ? "h-14 w-14" : "h-12 w-12"
+      }`}
+    >
+      <Icon className={large ? "h-7 w-7" : "h-6 w-6"} />
+    </span>
+  );
+}
+
+function ThemeCard({ theme: t, index }: { theme: Theme; index: number }) {
+  return (
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-500 ease-out hover:-translate-y-1.5 hover:border-gold-500/50 hover:bg-white/10 hover:shadow-2xl hover:shadow-eco-700/20">
+      <div className="water-fill" />
+      <div className="relative flex items-center gap-4">
+        <ThemeIcon name={t.icon} />
+        <div>
+          <span className="text-xs font-bold tracking-wider text-gold-500">{label(index)}</span>
+          <h3 className="font-display text-lg leading-snug font-semibold text-white">{t.title}</h3>
+        </div>
+      </div>
+      <p className="relative mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-navy-100">
+        {t.description}
+      </p>
+    </article>
+  );
+}
+
+function FeaturedTheme({ theme: t, index }: { theme: Theme; index: number }) {
+  return (
+    <article className="group relative overflow-hidden rounded-3xl border border-gold-500/30 bg-gradient-to-br from-white/10 via-white/5 to-eco-600/10 p-6 backdrop-blur transition duration-500 hover:border-gold-500/60 sm:p-8">
+      <div className="water-fill" />
+      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-8">
+        <div className="flex items-start gap-4 lg:w-2/5">
+          <ThemeIcon name={t.icon} large />
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-gold-500">
+              {label(index)}
+              <span className="rounded-full bg-gold-500/15 px-2 py-0.5 text-[10px] text-gold-400">FOCUS THEME</span>
+            </span>
+            <h3 className="mt-1 font-display text-xl leading-snug font-bold text-white sm:text-2xl">{t.title}</h3>
+            <p className="mt-4 text-sm leading-relaxed text-navy-100 sm:text-base">{t.description}</p>
+          </div>
+        </div>
+        <ul className="grid flex-1 gap-3 sm:grid-cols-2">
+          {t.subThemes!.map((s, j) => (
+            <li
+              key={s.title}
+              className="rounded-xl border border-white/10 bg-navy-950/40 p-4 transition duration-300 hover:-translate-y-1 hover:border-eco-500/60 hover:bg-navy-950/60"
+            >
+              <p className="flex items-center gap-2 font-display text-sm font-semibold text-gold-400">
+                <span className="text-[11px] text-eco-500">{index + 1}.{j + 1}</span>
+                {s.title}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-navy-100">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 }
 
