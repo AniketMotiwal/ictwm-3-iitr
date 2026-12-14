@@ -291,16 +291,10 @@ export const importantDates = [
   { date: "08–10 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
 ];
 
-export const speakers = [
-  { name: "Prof. Speaker Name", role: "Professor, Environmental Engg.", org: "University, Country" },
-  { name: "Dr. Speaker Name", role: "Director, Waste Research Centre", org: "Institute, Country" },
-  { name: "Prof. Speaker Name", role: "Chair, Circular Economy Lab", org: "University, Country" },
-  { name: "Mr. Speaker Name", role: "CEO, Green Energy Pvt. Ltd.", org: "Industry, India" },
-  { name: "Dr. Speaker Name", role: "Scientist, Ministry / Agency", org: "Government of India" },
-  { name: "Prof. Speaker Name", role: "Dean, Sustainability", org: "University, Country" },
-  { name: "Dr. Speaker Name", role: "Senior Advisor, UNEP", org: "International Org." },
-  { name: "Prof. Speaker Name", role: "Professor, Chemical Engg.", org: "IIT Roorkee, India" },
-];
+/** Speakers not confirmed yet — each card shows "Updating Soon". Replace with real names/roles/orgs when announced. */
+export const speakers: { name: string; role?: string; org?: string }[] = Array.from({ length: 8 }, () => ({
+  name: "Updating Soon",
+}));
 
 export const committee = {
   patrons: [

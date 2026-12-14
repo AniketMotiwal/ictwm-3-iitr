@@ -84,8 +84,8 @@ export function Speakers() {
               <div className="group h-full rounded-2xl border border-navy-100 bg-white p-6 text-center transition duration-300 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-xl hover:shadow-navy-900/10">
                 <Avatar name={s.name} />
                 <h3 className="mt-5 font-display text-base font-semibold text-navy-700">{s.name}</h3>
-                <p className="mt-1 text-sm text-eco-700">{s.role}</p>
-                <p className="text-xs text-slate-500">{s.org}</p>
+                {s.role && <p className="mt-1 text-sm text-eco-700">{s.role}</p>}
+                {s.org && <p className="text-xs text-slate-500">{s.org}</p>}
               </div>
             </Reveal>
           ))}
