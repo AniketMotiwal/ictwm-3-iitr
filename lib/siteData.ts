@@ -295,27 +295,13 @@ export const importantDates = [
  *  Add entries like { name: "Prof. A B", role: "Professor, ...", org: "University, Country" } when announced. */
 export const speakers: { name: string; role?: string; org?: string }[] = [];
 
-export const committee = {
-  patrons: [
-    { name: "Prof. Name Surname", role: "Chief Patron", org: "Director, IIT Roorkee" },
-    { name: "Prof. Name Surname", role: "Patron", org: "Deputy Director, IIT Roorkee" },
-  ],
-  chairs: [
-    { name: "Prof. Name Surname", role: "Conference Chair", org: "Department, IIT Roorkee" },
-    { name: "Prof. Name Surname", role: "Co-Chair", org: "Department, IIT Roorkee" },
-    { name: "Dr. Name Surname", role: "Organising Secretary", org: "Department, IIT Roorkee" },
-    { name: "Dr. Name Surname", role: "Joint Secretary", org: "Department, IIT Roorkee" },
-  ],
-  advisory: [
-    "Prof. Name Surname — University, Country",
-    "Prof. Name Surname — University, Country",
-    "Dr. Name Surname — Organisation, India",
-    "Prof. Name Surname — IIT, India",
-    "Dr. Name Surname — Research Institute, Country",
-    "Prof. Name Surname — University, Country",
-    "Mr. Name Surname — Industry, India",
-    "Prof. Name Surname — NIT, India",
-  ],
+/** Committee not finalised yet — while all three lists are empty the section shows "Updating Soon".
+ *  Fill patrons/chairs with { name, role, org } and advisory with "Name — Affiliation" strings when confirmed. */
+type CommitteeMember = { name: string; role: string; org: string };
+export const committee: { patrons: CommitteeMember[]; chairs: CommitteeMember[]; advisory: string[] } = {
+  patrons: [],
+  chairs: [],
+  advisory: [],
 };
 
 export const fees = {

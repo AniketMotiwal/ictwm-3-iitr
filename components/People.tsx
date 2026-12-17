@@ -1,4 +1,4 @@
-import { CalendarCheck2, UserRound, Mic2 } from "lucide-react";
+import { CalendarCheck2, UserRound, Mic2, UsersRound } from "lucide-react";
 import { importantDates, speakers, committee } from "@/lib/siteData";
 import { Reveal, SectionHeading } from "./ui";
 
@@ -110,42 +110,60 @@ export function Speakers() {
 }
 
 export function Committee() {
+  const committeeEmpty =
+    committee.patrons.length === 0 && committee.chairs.length === 0 && committee.advisory.length === 0;
   return (
     <section id="committee" className="bg-navy-50 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading eyebrow="Organisation" title="Committee" subtitle="The people behind ICTWM 3.0." />
 
-        <h3 className="mb-6 text-center font-display text-xl font-semibold text-navy-700">Patrons</h3>
-        <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
-          {committee.patrons.map((p, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <PersonCard {...p} featured />
-            </Reveal>
-          ))}
-        </div>
-
-        <h3 className="mt-14 mb-6 text-center font-display text-xl font-semibold text-navy-700">Organising Committee</h3>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {committee.chairs.map((p, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <PersonCard {...p} />
-            </Reveal>
-          ))}
-        </div>
-
-        <h3 className="mt-14 mb-6 text-center font-display text-xl font-semibold text-navy-700">
-          International Advisory Board
-        </h3>
-        <Reveal>
-          <ul className="grid gap-3 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy-100 sm:grid-cols-2 lg:grid-cols-4">
-            {committee.advisory.map((a, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" />
-                {a}
-              </li>
+        {committeeEmpty ? (
+          <Reveal>
+            <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-dashed border-eco-500/50 bg-white/70 px-6 py-14 text-center">
+              <span className="flex h-20 w-20 animate-float items-center justify-center rounded-full bg-gradient-to-br from-eco-500 to-navy-700 text-white shadow-lg shadow-eco-700/30">
+                <UsersRound className="h-9 w-9" />
+              </span>
+              <h3 className="mt-6 font-display text-3xl font-bold text-navy-700 sm:text-4xl">Updating Soon</h3>
+              <p className="mt-3 max-w-md text-slate-600">
+                Patrons, organising committee and advisory board members for ICTWM 3.0 will be announced here shortly.
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <>
+          <h3 className="mb-6 text-center font-display text-xl font-semibold text-navy-700">Patrons</h3>
+          <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+            {committee.patrons.map((p, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <PersonCard {...p} featured />
+              </Reveal>
             ))}
-          </ul>
-        </Reveal>
+          </div>
+
+          <h3 className="mt-14 mb-6 text-center font-display text-xl font-semibold text-navy-700">Organising Committee</h3>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {committee.chairs.map((p, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <PersonCard {...p} />
+              </Reveal>
+            ))}
+          </div>
+
+          <h3 className="mt-14 mb-6 text-center font-display text-xl font-semibold text-navy-700">
+            International Advisory Board
+          </h3>
+          <Reveal>
+            <ul className="grid gap-3 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-navy-100 sm:grid-cols-2 lg:grid-cols-4">
+              {committee.advisory.map((a, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold-500" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          </>
+        )}
       </div>
     </section>
   );
