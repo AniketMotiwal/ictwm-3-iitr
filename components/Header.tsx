@@ -66,7 +66,7 @@ export default function Header() {
             : "border-transparent bg-white"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 xl:gap-3">
           <a href="#home" className="flex min-w-0 items-center gap-3">
             <Image
               src="/images/iitr-logo.svg"
@@ -94,18 +94,18 @@ export default function Header() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+          <nav className="hidden shrink-0 items-center xl:flex" aria-label="Main">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`relative rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-md px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
                   active === l.href ? "text-navy-700" : "text-slate-600 hover:text-navy-700"
                 }`}
               >
                 {l.label}
                 <span
-                  className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
+                  className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
                     active === l.href ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -113,12 +113,12 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={conference.registerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-md shadow-gold-500/30 transition hover:-translate-y-0.5 hover:bg-gold-400 sm:inline-block"
+              className="hidden rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold whitespace-nowrap xl:px-4 text-navy-900 shadow-md shadow-gold-500/30 transition hover:-translate-y-0.5 hover:bg-gold-400 sm:inline-block"
             >
               Register Now
             </a>
