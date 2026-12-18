@@ -47,7 +47,10 @@ export const navLinks = [
 export const heroSlides = [
   { src: "/images/slider/admin-block.jpg", caption: "Main Building, IIT Roorkee" },
   { src: "/images/slider/waste-sorting.jpg", caption: "Waste Segregation & Material Recovery" },
+  { src: "/images/slider/plastic-recycling.jpg", caption: "Plastics Recycling — Closing the Loop" },
   { src: "/images/slider/waste-to-energy.jpg", caption: "Waste-to-Energy" },
+  { src: "/images/slider/biogas-plant.jpg", caption: "Biogas from Organic Waste" },
+  { src: "/images/slider/ev-charging.jpg", caption: "Electric Mobility" },
   { src: "/images/slider/solar-park.jpg", caption: "Bhadla Solar Park, Rajasthan — Clean Energy" },
   { src: "/images/slider/wind-farm.jpg", caption: "Wind Energy for a Net-Zero Future" },
 ];
@@ -57,6 +60,9 @@ export const photoCredits = [
   { title: "AMP Energy Bhadla Solar Power Plant", author: "Sarvajanik Puralekh", license: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:AMP_Energy_Bhadla_Solar_Power_Plant.jpg" },
   { title: "Afsluitdijk – wind turbines", author: "Denkrahm", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Afsluitdijk_-_wind_turbines.jpg" },
   { title: "Reppie Waste-to-Energy Facility", author: "Stuartkribki", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Reppie_Waste-to-Energy_Facility.jpg" },
+  { title: "Electric car charging", author: "Ivan Radic", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg" },
+  { title: "Bales of PET bottles stacked", author: "Grendelkhan", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Bales_of_PET_bottles_stacked.jpg" },
+  { title: "Biogas plant Niederböhmersdorf", author: "Aschroet", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Biogas_plant_Niederb%C3%B6hmersdorf.jpg" },
   { title: "Waste sorting, Tehran", author: "Mostafa Meraji", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Aradkoh-2016_Tehran_city-Waste_sorting-Photo_by_Mostafa_Meraji-Social_documentary_01.jpg" },
 ];
 
