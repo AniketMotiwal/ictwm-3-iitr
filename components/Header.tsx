@@ -84,10 +84,10 @@ export default function Header() {
             <Image
               src="/images/iitr-logo.svg"
               alt="IIT Roorkee logo"
-              width={56}
-              height={56}
+              width={80}
+              height={80}
               priority
-              className="h-11 w-11 shrink-0 sm:h-14 sm:w-14"
+              className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]"
             />
             <span className="hidden h-10 w-px bg-navy-100 sm:block" />
             <Image
