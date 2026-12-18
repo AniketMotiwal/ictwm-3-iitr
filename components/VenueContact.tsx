@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Plane, TrainFront, Bus, MapPin, Mail, Phone, Send } from "lucide-react";
-import { conference, venue, contacts, footerLinks, navLinks } from "@/lib/siteData";
+import { conference, venue, contacts, footerLinks, navLinks, photoCredits } from "@/lib/siteData";
 import { Reveal, SectionHeading } from "./ui";
 
 const modeIcons = [Plane, TrainFront, Bus];
@@ -188,6 +188,17 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {conference.shortName}, IIT Roorkee. All rights reserved.</p>
           <p>Campus photos: Wikimedia Commons (CC BY-SA / CC0).</p>
         </div>
+        <p className="mx-auto max-w-7xl px-4 pb-5 text-center text-[11px] leading-relaxed text-navy-100/50 sm:px-6">
+          Hero photos via Wikimedia Commons:{" "}
+          {photoCredits.map((c, i) => (
+            <span key={c.url}>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-gold-400 hover:underline">
+                {c.title}
+              </a>{" "}
+              by {c.author} ({c.license}){i < photoCredits.length - 1 ? " · " : "."}
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   );

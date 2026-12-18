@@ -41,13 +41,22 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-/** Hero slider — IIT Roorkee campus photos (Wikimedia Commons, CC licensed). */
+/** Hero slider — IIT Roorkee main building + photos matching the conference themes.
+ *  All images from Wikimedia Commons; credits are shown in the footer (photoCredits). */
 export const heroSlides = [
   { src: "/images/slider/admin-block.jpg", caption: "Main Building, IIT Roorkee" },
-  { src: "/images/slider/main-lawn.jpg", caption: "James Thomason Building & Lawns" },
-  { src: "/images/slider/main-building.jpg", caption: "The Iconic Dome — Est. 1847" },
-  { src: "/images/slider/sunrise.jpg", caption: "Sunrise over the Main Building" },
-  { src: "/images/slider/central-library.jpg", caption: "Mahatma Gandhi Central Library" },
+  { src: "/images/slider/waste-sorting.jpg", caption: "Waste Segregation & Material Recovery" },
+  { src: "/images/slider/waste-to-energy.jpg", caption: "Waste-to-Energy" },
+  { src: "/images/slider/solar-park.jpg", caption: "Bhadla Solar Park, Rajasthan — Clean Energy" },
+  { src: "/images/slider/wind-farm.jpg", caption: "Wind Energy for a Net-Zero Future" },
+];
+
+/** Attribution for the non-campus hero photos (required by their CC licences). */
+export const photoCredits = [
+  { title: "AMP Energy Bhadla Solar Power Plant", author: "Sarvajanik Puralekh", license: "CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:AMP_Energy_Bhadla_Solar_Power_Plant.jpg" },
+  { title: "Afsluitdijk – wind turbines", author: "Denkrahm", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Afsluitdijk_-_wind_turbines.jpg" },
+  { title: "Reppie Waste-to-Energy Facility", author: "Stuartkribki", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Reppie_Waste-to-Energy_Facility.jpg" },
+  { title: "Waste sorting, Tehran", author: "Mostafa Meraji", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Aradkoh-2016_Tehran_city-Waste_sorting-Photo_by_Mostafa_Meraji-Social_documentary_01.jpg" },
 ];
 
 export const announcements = [
