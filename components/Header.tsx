@@ -94,18 +94,18 @@ export default function Header() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
                   active === l.href ? "text-navy-700" : "text-slate-600 hover:text-navy-700"
                 }`}
               >
                 {l.label}
                 <span
-                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
+                  className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
                     active === l.href ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -116,6 +116,8 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={conference.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-md shadow-gold-500/30 transition hover:-translate-y-0.5 hover:bg-gold-400 sm:inline-block"
             >
               Register Now
@@ -167,6 +169,8 @@ export default function Header() {
         <div className="border-t border-white/10 p-4">
           <a
             href={conference.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="block rounded-full bg-gold-500 py-3 text-center font-semibold text-navy-900"
           >

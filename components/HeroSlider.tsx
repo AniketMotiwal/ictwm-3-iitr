@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, CalendarDays, MapPin, Globe2, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import { conference, heroSlides } from "@/lib/siteData";
 import Countdown from "./Countdown";
 import { WaveDivider } from "./WaterEffects";
@@ -76,12 +76,13 @@ export default function HeroSlider() {
           <div className="mt-7 flex flex-wrap gap-3 text-sm">
             <Chip icon={<CalendarDays className="h-4 w-4" />}>{conference.dates}</Chip>
             <Chip icon={<MapPin className="h-4 w-4" />}>{conference.venueShort}</Chip>
-            <Chip icon={<Globe2 className="h-4 w-4" />}>{conference.mode}</Chip>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={conference.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 font-semibold text-navy-900 shadow-lg shadow-gold-500/30 transition hover:-translate-y-0.5 hover:bg-gold-400"
             >
               Register Now

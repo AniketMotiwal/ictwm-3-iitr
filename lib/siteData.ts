@@ -19,10 +19,10 @@ export const conference = {
   startDateISO: "2027-03-08T09:00:00+05:30",
   venue: "Indian Institute of Technology Roorkee",
   venueShort: "IIT Roorkee, Uttarakhand, India",
-  mode: "Hybrid (In-person + Online)",
   email: "ictwm3@iitr.ac.in",
   phone: "+91 00000 00000",
-  registerUrl: "#registration",
+  registerUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSfAhR0sIF8WyUWGv8MS_WvZERtDkLtyiQwIAnvh9F3mYxW_Mg/viewform",
   submitUrl: "#important-dates",
   brochureUrl: "#",
 };
@@ -34,6 +34,8 @@ export const navLinks = [
   { label: "Dates", href: "#important-dates" },
   { label: "Speakers", href: "#speakers" },
   { label: "Committee", href: "#committee" },
+  { label: "Events", href: "#events" },
+  { label: "Sponsors", href: "#sponsors" },
   { label: "Registration", href: "#registration" },
   { label: "Venue", href: "#venue" },
   { label: "Contact", href: "#contact" },
@@ -285,8 +287,8 @@ export const importantDates = [
   { date: "01 Jan 2027", event: "Call for Abstracts Opens" },
   { date: "31 Jan 2027", event: "Last Date for Abstract Submission" },
   { date: "15 Feb 2027", event: "Notification of Acceptance" },
+  { date: "20 Feb 2027", event: "Full Paper Submission" },
   { date: "25 Feb 2027", event: "Early-Bird Registration Closes" },
-  { date: "28 Feb 2027", event: "Full Paper Submission" },
   { date: "05 Mar 2027", event: "Final Registration Deadline" },
   { date: "08–10 Mar 2027", event: "Conference Days at IIT Roorkee", highlight: true },
 ];
@@ -308,9 +310,9 @@ export const fees = {
   note: "Fees include conference kit, access to all sessions, lunch, tea and conference dinner. 18% GST applicable for Indian participants.",
   columns: ["Category", "Early Bird (till 25 Feb 2027)", "Regular (after 25 Feb 2027)"],
   rows: [
-    ["Students / Research Scholars (India)", "₹ 2,500", "₹ 2,500"],
-    ["Academicians / Faculty (India)", "₹ 4,000", "₹ 4,000"],
-    ["Industry Professionals (India)", "₹ 5,000", "₹ 5,000"],
+    ["Students / Research Scholars (India)", "₹ 2,500", "₹ 2,800"],
+    ["Academicians / Faculty (India)", "₹ 4,000", "₹ 4,300"],
+    ["Industry Professionals (India)", "₹ 5,000", "₹ 5,300"],
     ["Foreign Students", "US$ 25", "US$ 25"],
     ["Foreign Delegates", "US$ 25", "US$ 25"],
   ],
@@ -321,6 +323,24 @@ export const fees = {
     "Email the payment receipt to the secretariat",
   ],
 };
+
+/** Events running alongside the conference (shown in the "Events" section). */
+export const events = [
+  {
+    title: "Startup Expo",
+    description:
+      "A showcase of startups working on waste management, recycling, circular-economy and clean-energy solutions — meet founders, see live demos and explore collaborations.",
+  },
+  {
+    title: "Cars Expo",
+    description:
+      "An exhibition of electric and alternative-fuel vehicles, highlighting cleaner mobility and the role of sustainable transport in a net-zero future.",
+  },
+];
+
+/** Sponsors not confirmed yet — while this list is empty the section shows "Updating Soon".
+ *  Add entries like { name: "Company", logo: "/images/sponsors/company.png", url: "https://..." } when confirmed. */
+export const sponsors: { name: string; logo?: string; url?: string }[] = [];
 
 export const venue = {
   heading: "Venue & How to Reach",

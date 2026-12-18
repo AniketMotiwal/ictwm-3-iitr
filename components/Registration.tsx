@@ -67,6 +67,8 @@ export default function Registration() {
               <div className="mt-8 grid gap-3">
                 <a
                   href={conference.registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-full bg-gold-500 py-3 font-semibold text-navy-900 transition hover:bg-gold-400"
                 >
                   <CreditCard className="h-4 w-4" /> Register & Pay
