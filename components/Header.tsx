@@ -1,14 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Mail, Phone, CalendarDays, MapPin } from "lucide-react";
-import { conference, navLinks } from "@/lib/siteData";
+import { Menu, X, Mail, Phone, CalendarDays, MapPin, ChevronDown } from "lucide-react";
+import { conference, navLinks, type NavLink } from "@/lib/siteData";
+
+/** Is this menu item the one to highlight? Section links match the section in view on the home page;
+ *  page links (and dropdown parents) match the current path. */
+function isActive(l: NavLink, pathname: string, activeSection: string) {
+  const own = (href: string) =>
+    href.startsWith("/#") ? pathname === "/" && activeSection === href.slice(1) : pathname === href;
+  return own(l.href) || (l.children ?? []).some((c) => own(c.href));
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
+  const [mobileSub, setMobileSub] = useState<string | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -16,7 +27,9 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const sections = navLinks
-      .map((l) => document.querySelector(l.href))
+      .flatMap((l) => [l.href, ...(l.children ?? []).map((c) => c.href)])
+      .filter((h) => h.startsWith("/#"))
+      .map((h) => document.getElementById(h.slice(2)))
       .filter(Boolean) as Element[];
     const io = new IntersectionObserver(
       (entries) => {
@@ -29,7 +42,7 @@ export default function Header() {
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -67,7 +80,7 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 xl:gap-3">
-          <a href="#home" className="flex min-w-0 items-center gap-3">
+          <a href="/#home" className="flex min-w-0 items-center gap-3">
             <Image
               src="/images/iitr-logo.svg"
               alt="IIT Roorkee logo"
@@ -95,22 +108,52 @@ export default function Header() {
           </a>
 
           <nav className="hidden shrink-0 items-center xl:flex" aria-label="Main">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={`relative rounded-md px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
-                  active === l.href ? "text-navy-700" : "text-slate-600 hover:text-navy-700"
-                }`}
-              >
-                {l.label}
+            {navLinks.map((l) => {
+              const on = isActive(l, pathname, active);
+              const cls = `relative flex items-center gap-0.5 rounded-md px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                on ? "text-navy-700" : "text-slate-600 hover:text-navy-700"
+              }`;
+              const underline = (
                 <span
                   className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-gold-500 transition-transform duration-300 ${
-                    active === l.href ? "scale-x-100" : "scale-x-0"
+                    on ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
-              </a>
-            ))}
+              );
+              if (!l.children) {
+                return (
+                  <a key={l.href} href={l.href} className={cls}>
+                    {l.label}
+                    {underline}
+                  </a>
+                );
+              }
+              return (
+                <div key={l.href} className="group relative">
+                  <a href={l.href} className={cls} aria-haspopup="true">
+                    {l.label}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+                    {underline}
+                  </a>
+                  <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-2xl shadow-navy-900/15 ring-1 ring-navy-100">
+                      {l.children.map((c) => (
+                        <a
+                          key={c.href}
+                          href={c.href}
+                          className={`block rounded-xl px-4 py-3 transition hover:bg-eco-50 ${
+                            pathname === c.href ? "bg-eco-50" : ""
+                          }`}
+                        >
+                          <span className="block text-sm font-semibold text-navy-700">{c.label}</span>
+                          {c.note && <span className="block text-xs text-slate-500">{c.note}</span>}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -153,18 +196,53 @@ export default function Header() {
           </button>
         </div>
         <nav className="flex-1 overflow-y-auto p-4" aria-label="Mobile">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className={`block rounded-lg px-4 py-3 text-base font-medium transition ${
-                active === l.href ? "bg-white/10 text-gold-400" : "text-navy-100 hover:bg-white/5"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) => {
+            const on = isActive(l, pathname, active);
+            const cls = `block flex-1 rounded-lg px-4 py-3 text-base font-medium transition ${
+              on ? "bg-white/10 text-gold-400" : "text-navy-100 hover:bg-white/5"
+            }`;
+            if (!l.children) {
+              return (
+                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className={cls}>
+                  {l.label}
+                </a>
+              );
+            }
+            const expanded = mobileSub === l.href;
+            return (
+              <div key={l.href}>
+                <div className="flex items-center">
+                  <a href={l.href} onClick={() => setOpen(false)} className={cls}>
+                    {l.label}
+                  </a>
+                  <button
+                    onClick={() => setMobileSub(expanded ? null : l.href)}
+                    className="rounded-lg p-3 text-navy-100 hover:bg-white/5"
+                    aria-label={`${expanded ? "Hide" : "Show"} ${l.label} pages`}
+                    aria-expanded={expanded}
+                  >
+                    <ChevronDown className={`h-5 w-5 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+                {expanded && (
+                  <div className="mb-2 ml-4 border-l border-white/10 pl-2">
+                    {l.children.map((c) => (
+                      <a
+                        key={c.href}
+                        href={c.href}
+                        onClick={() => setOpen(false)}
+                        className={`block rounded-lg px-4 py-2.5 text-sm transition ${
+                          pathname === c.href ? "text-gold-400" : "text-navy-100/90 hover:bg-white/5"
+                        }`}
+                      >
+                        {c.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
         <div className="border-t border-white/10 p-4">
           <a

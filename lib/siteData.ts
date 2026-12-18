@@ -28,18 +28,29 @@ export const conference = {
   brochureUrl: "#",
 };
 
-export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Themes", href: "#themes" },
-  { label: "Dates", href: "#important-dates" },
-  { label: "Speakers", href: "#speakers" },
-  { label: "Committee", href: "#committee" },
-  { label: "Events", href: "#events" },
-  { label: "Sponsors", href: "#sponsors" },
-  { label: "Registration", href: "#registration" },
-  { label: "Venue", href: "#venue" },
-  { label: "Contact", href: "#contact" },
+export type NavLink = { label: string; href: string; children?: { label: string; href: string; note?: string }[] };
+
+/** Main menu. "/#id" links scroll to a home-page section; "/path" links open a separate page. */
+export const navLinks: NavLink[] = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Themes", href: "/#themes" },
+  { label: "Dates", href: "/#important-dates" },
+  { label: "Speakers", href: "/#speakers" },
+  { label: "Committee", href: "/#committee" },
+  {
+    label: "Events",
+    href: "/#events",
+    children: [
+      { label: "Startup Expo", href: "/events/startup-expo", note: "Innovators in waste & clean-tech" },
+      { label: "Cars Expo", href: "/events/cars-expo", note: "EVs & sustainable mobility" },
+      { label: "Past Conferences", href: "/#past-conferences", note: "ICTWM 1.0, 2.0 & our journey" },
+    ],
+  },
+  { label: "Sponsors", href: "/sponsors" },
+  { label: "Registration", href: "/#registration" },
+  { label: "Venue", href: "/#venue" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /** Hero slider — IIT Roorkee main building + photos matching the conference themes.
@@ -340,23 +351,159 @@ export const fees = {
   ],
 };
 
-/** Events running alongside the conference (shown in the "Events" section). */
-export const events = [
+/** Events running alongside the conference. Each one has its own landing page at /events/<slug>. */
+export type ExpoEvent = {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  heroImage: string;
+  overview: string[];
+  highlights: { title: string; text: string }[];
+  whoShouldParticipate: string[];
+  howToParticipate: string[];
+  /** Pre-filled email subject for enquiries / applications */
+  enquirySubject: string;
+  applyLabel: string;
+};
+
+export const events: ExpoEvent[] = [
   {
+    slug: "startup-expo",
     title: "Startup Expo",
+    tagline: "Where waste-tech and clean-energy innovators meet academia, industry and investors.",
     description:
       "A showcase of startups working on waste management, recycling, circular-economy and clean-energy solutions — meet founders, see live demos and explore collaborations.",
+    heroImage: "/images/slider/plastic-recycling.jpg",
+    overview: [
+      "The ICTWM 3.0 Startup Expo brings together early-stage ventures that are turning waste into worth — from smart collection and material recovery to bio-energy, recycled products and climate-tech platforms.",
+      "Held alongside the conference at IIT Roorkee, the Expo gives startups a stage to demonstrate their solutions to researchers, policymakers, industry leaders, municipal bodies and investors, and to find partners who can help them scale.",
+    ],
+    highlights: [
+      { title: "Exhibition Booths", text: "Showcase your product, prototype or pilot to conference delegates across all three days." },
+      { title: "Pitch Sessions", text: "Present your venture to a panel of experts, industry leaders and investors." },
+      { title: "Mentorship & Networking", text: "Connect with IIT Roorkee faculty, incubators, industry and fellow founders." },
+      { title: "Collaboration Opportunities", text: "Explore pilots with municipalities, industry partners and research labs." },
+    ],
+    whoShouldParticipate: [
+      "Waste management & recycling startups",
+      "Circular-economy and upcycling ventures",
+      "Waste-to-energy, biogas and green-hydrogen startups",
+      "Clean-tech, climate-tech and sustainability platforms",
+      "Student innovators and incubated teams",
+      "Investors, incubators and accelerators",
+    ],
+    howToParticipate: [
+      "Email the secretariat with your startup name, a short description and your stage of development",
+      "Our team reviews applications and shortlists startups for booths and pitch slots",
+      "Shortlisted startups receive confirmation and exhibition details",
+      "Set up your booth and showcase at IIT Roorkee during the conference",
+    ],
+    enquirySubject: "Startup Expo – ICTWM 3.0",
+    applyLabel: "Apply to Exhibit",
   },
   {
+    slug: "cars-expo",
     title: "Cars Expo",
+    tagline: "Driving towards net-zero — a showcase of cleaner, smarter mobility.",
     description:
       "An exhibition of electric and alternative-fuel vehicles, highlighting cleaner mobility and the role of sustainable transport in a net-zero future.",
+    heroImage: "/images/slider/ev-charging.jpg",
+    overview: [
+      "Transport is one of the largest sources of emissions — and one of the biggest opportunities for change. The ICTWM 3.0 Cars Expo showcases vehicles and technologies that are moving mobility towards a cleaner, circular future.",
+      "Visitors can explore electric and alternative-fuel vehicles, charging and battery technologies, and solutions for end-of-life vehicle and battery recycling — closing the loop on the materials that power tomorrow's transport.",
+    ],
+    highlights: [
+      { title: "Vehicle Showcase", text: "Electric, hybrid-electric, CNG, biofuel and hydrogen vehicles on display." },
+      { title: "Charging & Battery Tech", text: "EV charging infrastructure, battery innovation and energy storage." },
+      { title: "Battery & Vehicle Recycling", text: "Circular solutions for end-of-life batteries and vehicles." },
+      { title: "Industry Interaction", text: "Meet manufacturers, technology providers, researchers and policymakers." },
+    ],
+    whoShouldParticipate: [
+      "Automobile & EV manufacturers",
+      "Charging-infrastructure and battery companies",
+      "Battery and vehicle recycling firms",
+      "Mobility and clean-transport startups",
+      "Student teams building electric or solar vehicles",
+      "Researchers and policymakers in sustainable transport",
+    ],
+    howToParticipate: [
+      "Email the secretariat with your organisation name and the vehicles or technology you would like to display",
+      "Our team confirms space and display requirements",
+      "Receive confirmation and exhibition details",
+      "Showcase your vehicles at IIT Roorkee during the conference",
+    ],
+    enquirySubject: "Cars Expo – ICTWM 3.0",
+    applyLabel: "Book a Display",
   },
 ];
 
-/** Sponsors not confirmed yet — while this list is empty the section shows "Updating Soon".
- *  Add entries like { name: "Company", logo: "/images/sponsors/company.png", url: "https://..." } when confirmed. */
-export const sponsors: { name: string; logo?: string; url?: string }[] = [];
+/** Sponsors not confirmed yet — while this list is empty the sponsors section/page show "Updating Soon".
+ *  Add entries like { name: "Company", tier: "Gold", logo: "/images/sponsors/company.png", url: "https://..." } when confirmed. */
+export const sponsors: { name: string; tier?: string; logo?: string; url?: string }[] = [];
+
+/** Sponsorship packages shown on /sponsors. Amounts are shared on request — add a `price` when finalised. */
+export const sponsorTiers: { name: string; price?: string; accent: "platinum" | "gold" | "silver" | "eco"; benefits: string[] }[] = [
+  {
+    name: "Platinum",
+    accent: "platinum",
+    benefits: [
+      "Recognition as Platinum Sponsor in all conference communication",
+      "Premium logo placement on website, banners, backdrop and conference kit",
+      "Speaking slot in a plenary / industry session",
+      "Prime exhibition booth",
+      "Complimentary delegate registrations",
+      "Full-page advertisement in the souvenir",
+    ],
+  },
+  {
+    name: "Gold",
+    accent: "gold",
+    benefits: [
+      "Recognition as Gold Sponsor",
+      "Logo on website, banners and conference kit",
+      "Exhibition booth",
+      "Complimentary delegate registrations",
+      "Half-page advertisement in the souvenir",
+    ],
+  },
+  {
+    name: "Silver",
+    accent: "silver",
+    benefits: [
+      "Recognition as Silver Sponsor",
+      "Logo on website and banners",
+      "Complimentary delegate registration",
+      "Quarter-page advertisement in the souvenir",
+    ],
+  },
+  {
+    name: "Exhibitor",
+    accent: "eco",
+    benefits: [
+      "Exhibition booth at the Startup Expo / Cars Expo",
+      "Listing on the website",
+      "Access to conference delegates and networking",
+    ],
+  },
+];
+
+export const whySponsor = [
+  { title: "Reach the Right Audience", text: "Engage researchers, industry leaders, policymakers, municipal bodies and students working on waste and energy." },
+  { title: "Showcase Leadership", text: "Position your brand at the forefront of circular economy and net-zero solutions in India." },
+  { title: "Connect with IIT Roorkee", text: "Build partnerships with one of India's oldest and most respected technical institutions." },
+  { title: "Support Sustainability", text: "Help drive research and innovation that turns waste into worth." },
+];
+
+/** Previous editions of the conference series. Fill in year / venue / highlights when available —
+ *  until then each card shows "Details updating soon". */
+export const pastConferences: { edition: string; year?: string; venue?: string; theme?: string; highlights?: string[]; url?: string }[] = [
+  { edition: "ICTWM 1.0" },
+  { edition: "ICTWM 2.0" },
+];
+
+export const seriesVision =
+  "The ICTWM series was started to bring researchers, industry, policymakers and society onto one platform to rethink waste — not as a burden, but as a resource. Each edition builds on the last, moving the conversation from waste disposal to waste valorisation, circular economy and energy sustainability.";
 
 export const venue = {
   heading: "Venue & How to Reach",
