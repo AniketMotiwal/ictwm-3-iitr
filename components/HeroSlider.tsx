@@ -90,6 +90,8 @@ export default function HeroSlider() {
             </a>
             <a
               href={conference.submitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 px-7 py-3.5 font-semibold text-white backdrop-blur transition hover:border-gold-400 hover:text-gold-400"
             >
               Submit Abstract

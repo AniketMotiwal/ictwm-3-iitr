@@ -23,7 +23,8 @@ export const conference = {
   phone: "+91 00000 00000",
   registerUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfAhR0sIF8WyUWGv8MS_WvZERtDkLtyiQwIAnvh9F3mYxW_Mg/viewform",
-  submitUrl: "#important-dates",
+  submitUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSfAhR0sIF8WyUWGv8MS_WvZERtDkLtyiQwIAnvh9F3mYxW_Mg/viewform",
   brochureUrl: "#",
 };
 
